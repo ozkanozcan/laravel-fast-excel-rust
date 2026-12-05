@@ -1,0 +1,49 @@
+[package]
+name = "laravel-fastexcel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: fast Excel import and export for Laravel Rust: xlsx, csv and ods, streaming rows, multiple sheets, styles and download responses"
+repository = "https://github.com/ozkanozcan/laravel-fast-excel-rust"
+documentation = "https://docs.rs/laravel-fastexcel"
+readme = "README.md"
+keywords = ["laravel", "excel", "xlsx", "csv", "ozsuite"]
+categories = ["web-programming", "parser-implementations", "encoding"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, factory, download responses and upload helpers.
+laravel = ["dep:laravel-rust", "serde", "jiff"]
+# Export any `serde::Serialize` value as a row (`Row::from_serialize`, `Sheet::from_serialize`).
+serde = ["dep:serde", "dep:serde_json"]
+# Conversions between `DateTime` and the `jiff` civil types.
+jiff = ["dep:jiff"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+calamine = { version = "0.39", default-features = false }
+csv = "1"
+encoding_rs = "0.8"
+encoding_rs_io = "0.1"
+jiff = { version = "1", default-features = false, features = ["std"], optional = true }
+rust_xlsxwriter = { version = "0.105", features = ["constant_memory"] }
+serde = { version = "1", optional = true }
+serde_json = { version = "1", features = ["preserve_order"], optional = true }
+thiserror = "2"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+axum = { version = "0.8", default-features = false }
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "laravel"
+required-features = ["laravel"]
