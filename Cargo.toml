@@ -1,6 +1,6 @@
 [package]
 name = "laravel-fastexcel"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -23,7 +23,7 @@ serde = ["dep:serde", "dep:serde_json"]
 jiff = ["dep:jiff"]
 
 [dependencies]
-laravel-rust = { version = ">=0.1, <0.5", default-features = false, optional = true }
+laravel-rust = { version = ">=0.1, <0.6", default-features = false, optional = true }
 calamine = { version = "0.39", default-features = false }
 csv = "1"
 encoding_rs = "0.8"
